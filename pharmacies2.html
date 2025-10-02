@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinco - Find a Pharmacy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1585435557343-3b092031a831');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Cairo', sans-serif;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeIn 0.8s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-gradient {
+      background: linear-gradient(90deg, #1e40af, #3b82f6);
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    }
+    .clinco-logo {
+      font-family: 'Playfair Display', serif;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .pharmacy-card {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+    .pharmacy-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="flex items-center justify-center min-h-screen">
+  <div class="card p-10 rounded-3xl shadow-2xl w-full max-w-md mx-4">
+    <div class="flex justify-center mb-6">
+      <i class="fas fa-clinic-medical text-5xl text-blue-700"></i>
+    </div>
+    <h1 class="text-4xl font-bold text-center text-blue-900 mb-4 clinco-logo">Clinco</h1>
+    <p class="text-center text-gray-700 mb-8 text-lg">Find the nearest pharmacy with Clinco easily</p>
+    
+    <div class="mb-6">
+      <label for="governorate" class="block text-gray-800 font-semibold mb-2">Select Governorate</label>
+      <div class="relative">
+        <select id="governorate" class="w-full p-4 border rounded-xl bg-white text-gray-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition duration-300 appearance-none shadow-sm">
+          <option value="" disabled selected>Select a Governorate</option>
+          <option value="cairo">Cairo</option>
+          <option value="giza">Giza</option>
+          <option value="alexandria">Alexandria</option>
+          <option value="dakahlia">Dakahlia</option>
+          <option value="red_sea">Red Sea</option>
+          <option value="beheira">Beheira</option>
+          <option value="fayoum">Fayoum</option>
+          <option value="gharbia">Gharbia</option>
+          <option value="ismailia">Ismailia</option>
+          <option value="menofia">Menofia</option>
+          <option value="minya">Minya</option>
+          <option value="qalyubia">Qalyubia</option>
+          <option value="new_valley">New Valley</option>
+          <option value="suez">Suez</option>
+          <option value="aswan">Aswan</option>
+          <option value="assiut">Assiut</option>
+          <option value="beni_suef">Beni Suef</option>
+          <option value="port_said">Port Said</option>
+          <option value="damietta">Damietta</option>
+          <option value="sharkia">Sharkia</option>
+          <option value="south_sinai">South Sinai</option>
+          <option value="kafr_el_sheikh">Kafr El Sheikh</option>
+          <option value="matrouh">Matrouh</option>
+          <option value="luxor">Luxor</option>
+          <option value="qena">Qena</option>
+          <option value="north_sinai">North Sinai</option>
+          <option value="sohag">Sohag</option>
+        </select>
+        <i class="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+      </div>
+    </div>
+    
+    <button onclick="searchPharmacies()" class="w-full btn-gradient text-white p-4 rounded-xl hover:shadow-lg transition duration-300 flex items-center justify-center gap-2 text-lg">
+      <i class="fas fa-search"></i>
+      Search Now
+    </button>
+
+    <div id="pharmacies-list" class="mt-6"></div>
+  </div>
+
+  <script>
+    const pharmaciesData = {
+      cairo: [
+        { name: "El Ezaby Pharmacy", hotline: "19600", address: "35 Tahrir St, Dokki" },
+        { name: "Misr Pharmacy", hotline: "19100", address: "12 Nasr St, Nasr City" },
+        { name: "Noor Pharmacy", hotline: "16555", address: "45 Abbas El Akkad St, Maadi" },
+      ],
+      giza: [
+        { name: "Giza Pharmacy", hotline: "19777", address: "28 Haram St, Faisal" },
+        { name: "Dokki Pharmacy", hotline: "19222", address: "15 Batal Ahmed Abdel Aziz St, Dokki" },
+        { name: "Mohammadi Pharmacy", hotline: "16666", address: "7 King Faisal St, Haram" },
+      ],
+      alexandria: [
+        { name: "Sidi Gaber Pharmacy", hotline: "19333", address: "22 Port Said St, Sidi Gaber" },
+        { name: "Sea Pharmacy", hotline: "19444", address: "40 Alexander the Great St, Montaza" },
+        { name: "Roushdy Pharmacy", hotline: "19555", address: "18 Syria St, Roushdy" },
+      ],
+      dakahlia: [
+        { name: "Mansoura Pharmacy", hotline: "19888", address: "35 Republic St, Mansoura" },
+        { name: "Mit Ghamr Pharmacy", hotline: "19999", address: "10 Freedom St, Mit Ghamr" },
+      ],
+      red_sea: [
+        { name: "Hurghada Pharmacy", hotline: "19111", address: "25 Nasr St, Hurghada" },
+        { name: "Safaga Pharmacy", hotline: "19234", address: "12 Sea St, Safaga" },
+      ],
+      beheira: [
+        { name: "Damanhour Pharmacy", hotline: "19321", address: "30 Abdel Salam El Shazly St, Damanhour" },
+        { name: "Kafr El Dawar Pharmacy", hotline: "19456", address: "15 Gamal Abdel Nasser St, Kafr El Dawar" },
+      ],
+      fayoum: [
+        { name: "Fayoum Pharmacy", hotline: "19567", address: "20 Saad Zaghloul St, Fayoum" },
+        { name: "Sinnuris Pharmacy", hotline: "19678", address: "10 Station St, Sinnuris" },
+      ],
+      gharbia: [
+        { name: "Tanta Pharmacy", hotline: "19789", address: "35 Army St, Tanta" },
+        { name: "Mahalla Pharmacy", hotline: "19890", address: "18 Shokry El Qawatly St, Mahalla El Kubra" },
+      ],
+      ismailia: [
+        { name: "Ismailia Pharmacy", hotline: "19901", address: "25 Sultan Hussein St, Ismailia" },
+        { name: "Qantara Pharmacy", hotline: "19012", address: "12 Port Said St, Qantara East" },
+      ],
+      menofia: [
+        { name: "Shebin El Kom Pharmacy", hotline: "19123", address: "30 Gamal Abdel Nasser St, Shebin El Kom" },
+        { name: "Menouf Pharmacy", hotline: "19234", address: "15 Republic St, Menouf" },
+      ],
+      minya: [
+        { name: "Minya Pharmacy", hotline: "19345", address: "22 Nile Corniche St, Minya" },
+        { name: "Mallawi Pharmacy", hotline: "19456", address: "10 Galaa St, Mallawi" },
+      ],
+      qalyubia: [
+        { name: "Benha Pharmacy", hotline: "19567", address: "35 Saad Zaghloul St, Benha" },
+        { name: "Qalyub Pharmacy", hotline: "19678", address: "18 10th of Ramadan St, Qalyub" },
+      ],
+      new_valley: [
+        { name: "Kharga Pharmacy", hotline: "19789", address: "25 Gamal Abdel Nasser St, Kharga" },
+        { name: "Dakhla Pharmacy", hotline: "19890", address: "12 Airport St, Dakhla" },
+      ],
+      suez: [
+        { name: "Suez Pharmacy", hotline: "19901", address: "30 Army St, Suez" },
+        { name: "Ain Sokhna Pharmacy", hotline: "19012", address: "15 Sea St, Ain Sokhna" },
+      ],
+      aswan: [
+        { name: "Aswan Pharmacy", hotline: "19123", address: "20 Nile Corniche St, Aswan" },
+        { name: "Kom Ombo Pharmacy", hotline: "19234", address: "10 Station St, Kom Ombo" },
+      ],
+      assiut: [
+        { name: "Assiut Pharmacy", hotline: "19345", address: "35 Republic St, Assiut" },
+        { name: "Dayrout Pharmacy", hotline: "19456", address: "18 Galaa St, Dayrout" },
+      ],
+      beni_suef: [
+        { name: "Beni Suef Pharmacy", hotline: "19567", address: "25 Salah Salem St, Beni Suef" },
+        { name: "Wasta Pharmacy", hotline: "19678", address: "12 Center St, Wasta" },
+      ],
+      port_said: [
+        { name: "Port Said Pharmacy", hotline: "19789", address: "30 Memphis St, Port Said" },
+        { name: "Port Fouad Pharmacy", hotline: "19890", address: "15 23rd July St, Port Fouad" },
+      ],
+      damietta: [
+        { name: "Damietta Pharmacy", hotline: "19901", address: "20 Nile Corniche St, Damietta" },
+        { name: "Ras El Bar Pharmacy", hotline: "19012", address: "10 Sea St, Ras El Bar" },
+      ],
+      sharkia: [
+        { name: "Zagazig Pharmacy", hotline: "19123", address: "35 Talaat Harb St, Zagazig" },
+        { name: "Bilbeis Pharmacy", hotline: "19234", address: "18 Station St, Bilbeis" },
+      ],
+      south_sinai: [
+        { name: "Sharm El Sheikh Pharmacy", hotline: "19345", address: "25 Peace St, Sharm El Sheikh" },
+        { name: "Dahab Pharmacy", hotline: "19456", address: "12 Promenade St, Dahab" },
+      ],
+      kafr_el_sheikh: [
+        { name: "Kafr El Sheikh Pharmacy", hotline: "19567", address: "30 Khalifa Mamoun St, Kafr El Sheikh" },
+        { name: "Desouk Pharmacy", hotline: "19678", address: "15 Market St, Desouk" },
+      ],
+      matrouh: [
+        { name: "Marsa Matrouh Pharmacy", hotline: "19789", address: "20 Alexandria St, Marsa Matrouh" },
+        { name: "Siwa Pharmacy", hotline: "19890", address: "10 Market St, Siwa" },
+      ],
+      luxor: [
+        { name: "Luxor Pharmacy", hotline: "19901", address: "35 Station St, Luxor" },
+        { name: "Esna Pharmacy", hotline: "19012", address: "18 Nile Corniche St, Esna" },
+      ],
+      qena: [
+        { name: "Qena Pharmacy", hotline: "19123", address: "25 26th July St, Qena" },
+        { name: "Naqada Pharmacy", hotline: "19234", address: "12 Center St, Naqada" },
+      ],
+      north_sinai: [
+        { name: "Arish Pharmacy", hotline: "19345", address: "30 Fateh St, Arish" },
+        { name: "Rafah Pharmacy", hotline: "19456", address: "15 Sea St, Rafah" },
+      ],
+      sohag: [
+        { name: "Sohag Pharmacy", hotline: "19567", address: "20 Republic St, Sohag" },
+        { name: "Tahta Pharmacy", hotline: "19678", address: "10 Station St, Tahta" },
+      ],
+    };
+
+    function searchPharmacies() {
+      const governorate = document.getElementById('governorate').value;
+      const pharmaciesList = document.getElementById('pharmacies-list');
+
+      if (!governorate) {
+        alert('Please select a governorate first');
+        pharmaciesList.innerHTML = '';
+        return;
+      }
+
+      const pharmacies = pharmaciesData[governorate] || [];
+      if (pharmacies.length === 0) {
+        pharmaciesList.innerHTML = '<p class="text-center text-gray-600">No pharmacies available for this governorate at the moment</p>';
+        return;
+      }
+
+      pharmaciesList.innerHTML = pharmacies
+        .map(
+          pharmacy => `
+            <div class="pharmacy-card flex items-center gap-4">
+              <i class="fas fa-prescription-bottle-alt text-2xl text-blue-600"></i>
+              <div>
+                <h3 class="text-lg font-semibold text-gray-800">${pharmacy.name}</h3>
+                <p class="text-sm text-gray-600">Hotline: <a href="tel:${pharmacy.hotline}" class="text-blue-600">${pharmacy.hotline}</a></p>
+                <p class="text-sm text-gray-600">Address: ${pharmacy.address}</p>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+    }
+  </script>
+</body>
+</html>

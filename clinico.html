@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Clinics Directory</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+            padding-top: 80px; /* Space for fixed header */
+        }
+        header { 
+            background-color: transparent; 
+            position: fixed; 
+            width: 100%; 
+            top: -40px; 
+            z-index: 1000; 
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: #e0f7fa;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: 130px;
+        }
+
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 1.5rem 5%; 
+        }
+
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            color: #4b5e97;
+        }
+
+        .logo img.logo-image {
+            height: 150px; 
+            max-width: 250px; 
+            width: auto; 
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .logo img.logo-image {
+                height: 80px; 
+                max-width: 250px; 
+            }
+        }
+
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+        }
+
+        .nav-links li { 
+            margin-left: 2rem; 
+        }
+
+        .nav-links a { 
+            text-decoration: none; 
+            color: #4b5e97; 
+            font-weight: bold; 
+            transition: all 0.3s; 
+            font-size: 1.1rem; 
+            padding: 0.5rem 0; 
+            text-transform: uppercase; 
+            letter-spacing: -0.10px;
+        }
+
+        .nav-links a:hover { 
+            color: #6b7280; 
+            transform: translateY(-2px); 
+        }
+
+        .search-box { 
+            display: flex; 
+            align-items: center; 
+        }
+
+        .search-box input { 
+            padding: 0.5rem 1rem; 
+            background-color: rgba(255,255,255,0.9);
+            border: 1px solid #4b5e97; 
+            border-radius: 20px; 
+            outline: none; 
+            color: #4b5e97;
+        }
+
+        .search-box input::placeholder {
+            color: #6b7280;
+        }
+
+        .language-selector {
+            position: relative;
+            margin-left: 1rem;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #4b5e97;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .lang-btn:hover {
+            transform: rotate(15deg);
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: 2.5rem;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            list-style: none;
+            padding: 0.5rem 0;
+            display: none;
+            z-index: 1001;
+            min-width: 100px;
+        }
+
+        .lang-menu li {
+            text-align: right;
+        }
+
+        .lang-menu li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .lang-menu li a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .language-selector.active .lang-menu {
+            display: block;
+        }
+
+        .clinic-card {
+            cursor: pointer;
+            transition: all 0.4s ease-in-out;
+        }
+        
+        .clinic-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .disease-section {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .doctors-carousel {
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: #4b5e97 #e2e8f0;
+        }
+        
+        .doctors-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .doctors-carousel::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        
+        .doctors-carousel::-webkit-scrollbar-thumb {
+            background: #4b5e97;
+            border-radius: 4px;
+        }
+        
+        .doctors-container {
+            display: flex;
+            gap: 20px;
+            padding: 10px;
+        }
+        
+        .doctor-card {
+            flex: 0 0 300px;
+            background: linear-gradient(145deg, #ffffff, #f0f4f8);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease-in-out;
+            cursor: pointer;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+        
+        .price-slider {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            outline: none;
+        }
+        
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4b5e97;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .price-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        .disease-button {
+            transition: all 0.3s ease;
+        }
+        
+        .disease-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <header id="mainHeader">
+        <nav class="navbar" dir="ltr">
+            <div class="logo">
+                <img src="WhatsApp_Image_2025-04-24_at_17.53.25_6d008018-removebg-preview.png" alt="CLiniCO Logo" class="logo-image">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="Health Indicators.html" class="nav-link">Health Indicators</a></li>
+                <li><a href="Smart_Pill_Box2.html" class="nav-link">Smart Pill Box</a></li>
+                <li><a href="clinico.html" class="nav-link">Health Clinics</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Type here to search">
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn"><i class="fas fa-globe"></i></button>
+                <ul class="lang-menu">
+                    <li><a href="#" data-lang="ar">Arabic</a></li>
+                    <li><a href="#" data-lang="en">English</a></li>
+                </ul>
+            </div>            
+        </nav>
+    </header>
+    <div class="container mx-auto p-6 pt-12">
+        <h1 class="text-4xl font-extrabold text-center text-indigo-700 mb-8 mt-8">Medical Clinics Directory</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6" id="clinicsGrid">
+        </div>
+        <div id="diseaseSection" class="mt-10 hidden disease-section">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-6">Diseases</h2>
+            <div id="diseaseButtons" class="flex flex-wrap gap-4 mb-8">
+            </div>
+        </div>
+        <div id="doctorsSection" class="mt-10">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-6">Available Doctors</h2>
+            <div class="mb-6">
+                <label for="priceRange" class="block text-xl font-medium text-gray-700">Select Price Range:</label>
+                <input type="range" id="priceRange" min="50" max="450" value="50" class="price-slider">
+                <p class="text-lg text-gray-600">Price: $<span id="priceValue">50</span></p>
+            </div>
+            <div class="doctors-carousel">
+                <div id="doctorsContainer" class="doctors-container">
+                    <div class="doctor-card" id="doc1" data-price="50">
+                        <img src="images (1).jpeg" alt="Dr. Mohsen Ahmed" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Mohsen Ahmed</h3>
+                            <p class="text-yellow-500">Rating: 4.8 ★</p>
+                            <p class="text-gray-600">Specialty: Internal Medicine</p>
+                            <p class="text-gray-700">Expert in Hypertension</p>
+                            <p class="text-green-600">Contact: <a href="tel:+201234567890">+201234567890</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $50</p>
+                        </div>
+                    </div>
+                  
+                    <div class="doctor-card" id="doc2" data-price="100">
+                        <img src="images (2).jpg" alt="Dr. Sarah Johnson" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Sarah Johnson</h3>
+                            <p class="text-yellow-500">Rating: 4.9 ★</p>
+                            <p class="text-gray-600">Specialty: Internal Medicine</p>
+                            <p class="text-gray-700">Specialist in blood pressure management</p>
+                            <p class="text-green-600">Contact: <a href="tel:+209876543210">+209876543210</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $100</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card" id="doc3" data-price="150">
+                        <img src="Ramy-Elsamman.jpg" alt="Dr. Michael Brown" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Michael Brown</h3>
+                            <p class="text-yellow-500">Rating: 4.7 ★</p>
+                            <p class="text-gray-600">Specialty: Internal Medicine</p>
+                            <p class="text-gray-700">Expert in Diabetes</p>
+                            <p class="text-green-600">Contact: <a href="tel:+201112223344">+201112223344</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $150</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card" id="doc4" data-price="200">
+                        <img src="دكتورة-سارة-الغريب.jpg" alt="Dr. Emma Mohamed" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Emma Mohamed</h3>
+                            <p class="text-yellow-500">Rating: 4.6 ★</p>
+                            <p class="text-gray-600">Specialty: Internal Medicine</p>
+                            <p class="text-gray-700">Specialist in glucose control</p>
+                            <p class="text-green-600">Contact: <a href="tel:+209988776655">+209988776655</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $200</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card" id="doc5" data-price="250">
+                        <img src="9.jpg" alt="Dr. John Sameh" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. John Sameh</h3>
+                            <p class="text-yellow-500">Rating: 4.5 ★</p>
+                            <p class="text-gray-600">Specialty: Psychiatry</p>
+                            <p class="text-gray-700">Expert in Anxiety</p>
+                            <p class="text-green-600">Contact: <a href="tel:+201234567891">+201234567891</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $250</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card" id="doc6" data-price="300">
+                        <img src="doctor-mona-salah-dermatology-2_20210529203951761.jpg" alt="Dr. Maria Hassan" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Maria Hassan</h3>
+                            <p class="text-yellow-500">Rating: 4.8 ★</p>
+                            <p class="text-gray-600">Specialty: Dermatology</p>
+                            <p class="text-gray-700">Expert in Eczema</p>
+                            <p class="text-green-600">Contact: <a href="tel:+209876543211">+209876543211</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $300</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card" id="doc7" data-price="350">
+                        <img src="images.jpg" alt="Dr. Hany Willy" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Hany Willy</h3>
+                            <p class="text-yellow-500">Rating: 4.7 ★</p>
+                            <p class="text-gray-600">Specialty: Cardiology</p>
+                            <p class="text-gray-700">Expert in Heart Attack</p>
+                            <p class="text-green-600">Contact: <a href="tel:+201112223345">+201112223345</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $350</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card" id="doc8" data-price="400">
+                        <img src="WhatsApp Image 2025-04-23 at 21.40.07_1a43d837.jpg" alt="Dr. Lames Brown" class="w-full h-48 object-cover rounded-t-lg">
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold text-indigo-700">Dr. Lames Brown</h3>
+                            <p class="text-yellow-500">Rating: 4.6 ★</p>
+                            <p class="text-gray-600">Specialty: Orthopedics</p>
+                            <p class="text-gray-700">Expert in Fractures</p>
+                            <p class="text-green-600">Contact: <a href="tel:+209988776656">+209988776656</a></p>
+                            <p class="text-indigo-600 font-bold">Price: $400</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="https://wa.me/1234567890" class="fixed bottom-8 right-8 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12c0 2.03.62 3.91 1.68 5.46l-1.23 4.54 4.58-1.23A9.95 9.95 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-13h4v2h-4v-2zm0 4h4v6h-4v-6z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+    
+        document.querySelector('.lang-btn').addEventListener('click', () => {
+            document.querySelector('.language-selector').classList.toggle('active');
+        });
+    
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+          
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+
+      
+            const medicalData = {
+                'Internal Medicine': {
+                    image: 'عيادة الباطنه.jpg',
+                    diseases: {
+                        'Hypertension': {},
+                        'Diabetes': {},
+                        'Heart Disease': {}
+                    }
+                },
+                'Psychiatry': {
+                    image: 'طب نفسي.jpg',
+                    diseases: {
+                        'Anxiety': {},
+                        'Depression': {},
+                        'Bipolar Disorder': {}
+                    }
+                },
+                'Cardiology': {
+                    image: 'عياده قلب.jpg',
+                    diseases: {
+                        'Heart Attack': {},
+                        'Arrhythmia': {},
+                        'Valve Issues': {}
+                    }
+                },
+                'Orthopedics': {
+                    image: 'عيادة عظام.jpg',
+                    diseases: {
+                        'Fractures': {},
+                        'Arthritis': {},
+                        'Back Pain': {}
+                    }
+                },
+                'Neurology': {
+                    image: 'عياده مخ واعصاب.jpg',
+                    diseases: {
+                        'Migraine': {},
+                        'Epilepsy': {},
+                        'Stroke': {}
+                    }
+                },
+                'Dermatology': {
+                    image: 'عيادة جلديه.jpg',
+                    diseases: {
+                        'Eczema': {},
+                        'Psoriasis': {},
+                        'Acne': {}
+                    }
+                },
+                'Oncology': {
+                    image: 'اورام.jpg',
+                    diseases: {
+                        'Asthma': {},
+                        'Allergies': {},
+                        'Infections': {}
+                    }
+                },
+                'Gynecology': {
+                    image: 'عيلدة نسا.jpg',
+                    diseases: {
+                        'PCOS': {},
+                        'Endometriosis': {},
+                        'Menopause': {}
+                    }
+                },
+                'ENT': {
+                    image: 'انف واذن وحنجره.jpg',
+                    diseases: {
+                        'Hearing Loss': {},
+                        'Sinusitis': {},
+                        'Tonsillitis': {}
+                    }
+                },
+                'Ophthalmology': {
+                    image: 'عيادة عيون.jpg',
+                    diseases: {
+                        'Glaucoma': {},
+                        'Cataract': {},
+                        'Retinal Issues': {}
+                    }
+                }
+            };
+
+            function initializePage() {
+                const clinicsGrid = document.getElementById('clinicsGrid');
+                Object.entries(medicalData).forEach(([clinic, data]) => {
+                    const card = createClinicCard(clinic, data);
+                    clinicsGrid.appendChild(card);
+                });
+
+               
+                document.getElementById('priceRange').addEventListener('input', function() {
+                    document.getElementById('priceValue').textContent = this.value;
+                    filterDoctorsByPrice(this.value);
+                });
+            }
+
+            function createClinicCard(clinic, data) {
+                const card = document.createElement('div');
+                card.className = 'clinic-card bg-white rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-2';
+                card.id = `clinic-${clinic.toLowerCase().replace(/\s+/g, '-')}`;
+                card.innerHTML = `
+                    <img src="${data.image}" alt="${clinic}" class="w-full h-48 object-cover rounded-t-xl">
+                    <div class="p-5">
+                        <h2 class="text-xl font-bold text-gray-800">${clinic}</h2>
+                        <p class="text-gray-600">Diseases: ${Object.keys(data.diseases).join(', ')}</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    showDiseases(clinic, data.diseases);
+                    document.getElementById('diseaseSection').scrollIntoView({ behavior: 'smooth' });
+                });
+                return card;
+            }
+
+            function showDiseases(clinic, diseases) {
+                const diseaseSection = document.getElementById('diseaseSection');
+                const diseaseButtons = document.getElementById('diseaseButtons');
+                diseaseButtons.innerHTML = '';
+                
+                Object.keys(diseases).forEach(disease => {
+                    const button = document.createElement('button');
+                    button.className = 'disease-button bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg hover:bg-indigo-200';
+                    button.textContent = disease;
+                    button.addEventListener('click', () => {
+                        button.classList.add('active');
+                        document.querySelectorAll('.disease-button').forEach(btn => {
+                            if (btn !== button) btn.classList.remove('active');
+                        });
+                    });
+                    diseaseButtons.appendChild(button);
+                });
+                
+                diseaseSection.classList.remove('hidden');
+                
+                document.querySelectorAll('.clinic-card').forEach(card => card.classList.remove('active'));
+                document.getElementById(`clinic-${clinic.toLowerCase().replace(/\s+/g, '-')}`).classList.add('active');
+            }
+
+            function filterDoctorsByPrice(maxPrice) {
+                const doctorCards = document.querySelectorAll('.doctor-card');
+                doctorCards.forEach(card => {
+                    const price = parseInt(card.getAttribute('data-price'));
+                    if (price <= maxPrice) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            window.addEventListener('load', initializePage);
+        });
+    </script>
+</body>
+</html>

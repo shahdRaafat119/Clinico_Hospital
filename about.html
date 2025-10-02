@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About CLiniCO - Your Trusted Healthcare Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+ <style>
+  
+header { 
+    background-color: transparent; 
+    position: fixed; 
+    width: 100%; 
+    top: -40px; 
+    z-index: 1000; 
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header.scrolled {
+    background-color: #2a7fba;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: 130px;
+}
+
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 1rem 5%; 
+}
+
+.logo { 
+    font-size: 1.8rem; 
+    font-weight: bold; 
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+.logo img.logo-image {
+    height: 150px; 
+    width: auto; 
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .logo img.logo-image {
+        height: 40px;
+    }
+}
+
+.nav-links { 
+    display: flex; 
+    list-style: none; 
+}
+
+.nav-links li { 
+    margin-left: 2rem; 
+}
+
+.nav-links a { 
+    text-decoration: none; 
+    color: white; 
+    font-weight: bold; 
+    transition: all 0.3s; 
+    font-size: 1.1rem; 
+    padding: 0.5rem 0; 
+    text-transform: uppercase; 
+    letter-spacing: -0.10px; 
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.nav-links a:hover { 
+    color: #d4e6f1; 
+    transform: translateY(-2px); 
+}
+
+.search-box { 
+    display: flex; 
+    align-items: center; 
+}
+
+.search-box input { 
+    padding: 0.5rem 1rem; 
+    background-color: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3); 
+    border-radius: 20px; 
+    outline: none; 
+    color: white;
+}
+
+.search-box input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.register-buttons { 
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 1rem; 
+    padding: 0.5rem 5%; 
+    background-color: transparent; 
+    border-top: 1px solid rgba(255,255,255,0.2); 
+    position: fixed; 
+    top: 64px; 
+    width: 100%; 
+    z-index: 999; 
+    transition: all 0.3s ease;
+}
+
+.register-buttons.scrolled {
+    background-color: #f8f9fa;
+    border-top: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-register { 
+    padding: 0.5rem 1rem; 
+    border-radius: 30px; 
+    text-decoration: none; 
+    font-weight: bold; 
+    transition: all 0.3s; 
+    font-size: 1rem; 
+}
+
+.btn-register.doctor { 
+    background-color: #2a7fba; 
+    color: #fff; 
+}
+
+.btn-register.doctor:hover { 
+    background-color: #1e5f8b; 
+    transform: translateY(-2px); 
+}
+
+.btn-register.patient { 
+    background-color: #ff6b6b; 
+    color: #fff; 
+}
+
+.btn-register.patient:hover { 
+    background-color: #e65c5c; 
+    transform: translateY(-2px); 
+}
+.language-selector {
+    position: relative;
+    margin-left: 1rem;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color:#f0f0f0;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: transform 0.3s;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.lang-btn:hover {
+    transform: rotate(15deg);
+}
+
+.lang-menu {
+    position: absolute;
+    top: 2.5rem;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    list-style: none;
+    padding: 0.5rem 0;
+    display: none;
+    z-index: 1001;
+    min-width: 100px;
+}
+
+.lang-menu li {
+    text-align: right;
+}
+
+.lang-menu li a {
+    display: block;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.lang-menu li a:hover {
+    background-color: #f0f0f0;
+}
+
+.language-selector.active .lang-menu {
+    display: block;
+}
+
+/* أنماط الهيرو المعدلة */
+.about-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(42, 127, 186, 0.8), rgba(0, 0, 0, 0.5)), 
+                        url('96c1534deca7340678694c54bf63e6cf.jpg') center/cover no-repeat;
+            padding: 0 5%;
+            color: white;
+            text-align: left; 
+            direction: ltr;}
+
+        .hero-content {
+            flex: 1;
+            max-width: 50%;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            font-size: 30px;
+        }
+
+.tagline {
+    font-size:40px;
+    color:#e65c5c;
+    margin-bottom: 2rem;
+}
+.scrolling-words {
+    height: 3rem;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.scrolling-words span {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ff6b6b;
+    position: absolute;
+    opacity: 0;
+    animation: scrollWords 12s infinite;
+}
+
+.scrolling-words span:nth-child(1) { animation-delay: 0s; }
+.scrolling-words span:nth-child(2) { animation-delay: 3s; }
+.scrolling-words span:nth-child(3) { animation-delay: 6s; }
+.scrolling-words span:nth-child(4) { animation-delay: 9s; }
+
+@keyframes scrollWords {
+    0% { opacity: 0; transform: translateY(100%); }
+    10% { opacity: 1; transform: translateY(0); }
+    25% { opacity: 1; transform: translateY(0); }
+    35% { opacity: 0; transform: translateY(-100%); }
+    100% { opacity: 0; transform: translateY(-100%); }
+}
+
+
+.mission-vision {
+    padding: 5rem 5%;
+    background: white;
+}
+
+.mv-container {
+    display: flex;
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mission, .vision {
+    flex: 1;
+    padding: 3rem;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.mission:hover, .vision:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.mission { background: #f0f7ff; }
+.vision { background: #fff0f5; }
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-size: 2rem;
+    color: #2a7fba;
+}
+
+/* Who We Are */
+.who-we-are {
+    padding: 5rem 5%;
+    background: #f9f9f9;
+}
+
+.wwa-container {
+    display: flex;
+    gap: 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.wwa-content {
+    flex: 1;
+}
+
+.wwa-image {
+    flex: 1;
+    position: relative;
+    flex-direction: column;
+    gap: 1rem;
+}
+.wwa-image img {
+    width: 100%;
+    height: auto;
+    max-height: 300px; 
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.wwa-image img:hover {
+    transform: scale(1.02);
+}
+
+.stats-overlay {
+    margin-top: 1rem;
+    position: relative;
+    bottom: 0;
+}
+
+/* تعديل للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .wwa-image img {
+        max-height: 200px;
+    }
+}
+.intro {
+    font-size: 1.2rem;
+    color: #2a7fba;
+    margin-bottom: 3rem;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 3rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #2a7fba;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.timeline-year {
+    position: absolute;
+    left: -3rem;
+    top: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #ff6b6b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transform: translateX(-50%);
+}
+
+.timeline-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.stats-overlay {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-around;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2a7fba;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Why CLiniCO */
+.why-clinico {
+    padding: 5rem 5%;
+    background-color: #f9f9f9;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2a7fba;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: #ff6b6b;
+    margin: 1rem auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    border-top: 4px solid #2a7fba;
+}
+
+.feature-card.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #2a7fba;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #2a7fba;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.feature-divider {
+    height: 1px;
+    background: #eee;
+    margin: 1.5rem 0;
+}
+
+/* Leadership */
+.leadership {
+    padding: 5rem 5%;
+    background: white;
+    text-align: center;
+}
+
+.leaders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+}
+
+.leader-card {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.leader-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.leader-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 5px solid #2a7fba;
+}
+
+.leader-card h3 {
+    color: #2a7fba;
+    margin-bottom: 0.5rem;
+}
+
+.position {
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.bio {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* تأثيرات الحركة */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* التكيف مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .about-hero {
+        flex-direction: column;
+        padding-top: 5rem;
+    }
+    
+    .hero-content, .hero-image {
+        flex: none;
+        width: 100%;
+        padding: 0;
+    }
+    
+    .hero-image {
+        margin-top: 3rem;
+    }
+    
+    .mv-container {
+        flex-direction: column;
+    }
+    
+    .wwa-container {
+        flex-direction: column;
+    }
+    
+    .stats-overlay {
+        position: static;
+        margin-top: 2rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+ /* قسم لماذا CLiniCO */
+ .why-clinico {
+    padding: 5rem 5%;
+    background-color: #f9f9f9;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2a7fba;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: #ff6b6b;
+    margin: 1rem auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    border-top: 4px solid #2a7fba;
+}
+
+.feature-card.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #2a7fba;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #2a7fba;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.feature-divider {
+    height: 1px;
+    background: #eee;
+    margin: 1.5rem 0;
+}
+
+.main-footer {
+background-color: #2a7fba;
+color: white;
+padding: 40px 0 20px;
+font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+display: flex;
+justify-content: space-between;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+flex-wrap: wrap;
+}
+
+.footer-section {
+flex: 1;
+min-width: 200px;
+margin-bottom: 20px;
+padding: 0 15px;
+}
+
+.footer-section h3 {
+font-size: 1.2rem;
+margin-bottom: 20px;
+position: relative;
+padding-bottom: 10px;
+}
+
+.footer-section h3::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: 0;
+width: 40px;
+height: 2px;
+background-color: #ff6b6b;
+}
+
+.footer-section p {
+margin-bottom: 12px;
+font-size: 0.9rem;
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.footer-section p:hover {
+color: #d4e6f1;
+transform: translateX(5px);
+}
+
+.social-section {
+text-align: center;
+}
+
+.social-icons {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin: 20px 0;
+}
+
+.social-icon {
+color: white;
+background-color: rgba(255, 255, 255, 0.2);
+width: 36px;
+height: 36px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s;
+}
+
+.social-icon:hover {
+background-color: #ff6b6b;
+transform: translateY(-3px);
+}
+
+.app-info {
+margin-top: 30px;
+font-size: 0.8rem;
+color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+.footer-section {
+    min-width: 50%;
+}
+}
+
+@media (max-width: 480px) {
+.footer-section {
+    min-width: 100%;
+    text-align: center;
+}
+
+.footer-section h3::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.footer-section p {
+    margin-bottom: 8px;
+}
+}
+
+ </style>
+</head>
+<body>
+       <header id="mainHeader">
+        <nav class="navbar" dir="ltr">
+            <div class="logo">
+    <img src="WhatsApp_Image_2025-04-24_at_17.53.25_6d008018-removebg-preview.png" alt="CLiniCO Logo" class="logo-image">
+</div>
+            <ul class="nav-links">
+              <li><a href="index.html" class="nav-link">Home</a></li>
+              <li><a href="about.html" class="nav-link active">About</a></li>
+              <li><a href="Health Indicators.html" class="nav-link">Health Indicators</a></li>
+              <li><a href="Smart_Pill_Box2.html" class="nav-link">Smart Pill Box</a></li>
+              <li><a href="clinico.html" class="nav-link">Health Clinics</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Type here to search">
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn"><i class="fas fa-globe"></i></button>
+                <ul class="lang-menu">
+                    <li><a href="#"  data-lang="ar">Arabic</a></li>
+                    <li><a href="#"  data-lang="en">English</a></li>
+                </ul>
+            </div>            
+        </nav>
+    </header>
+    <section class="about-hero">
+        <div class="hero-content">
+            <h1>Who We Are</h1>
+            <p class="tagline">Your Trusted Healthcare Partner</p>
+            <p>CLiniCO is a leading healthcare platform that bridges the gap between patients and medical professionals. Founded in 2023, we've revolutionized healthcare access through innovative technology solutions.</p>
+            
+            <div class="scrolling-words">
+                <span>Innovation</span>
+                <span>Trust</span>
+                <span>Excellence</span>
+                <span>Care</span>
+            </div>
+            
+            <a href="#why-clinico" class="btn btn-primary">Discover Our Services</a>
+        </div>
+    </section>
+
+    <section class="mission-vision" dir="ltr">
+        <div class="mv-container">
+            <div class="mission">
+                <h2>Our Mission</h2>
+                <p>To democratize access to quality healthcare through innovative technology solutions that connect patients with the right medical professionals at the right time.</p>
+                <div class="icon-circle">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+            </div>
+            <div class="vision" dir="ltr">
+                <h2>Our Vision</h2>
+                <p>To become the most trusted healthcare platform in the region, transforming how people access and experience medical services.</p>
+                <div class="icon-circle">
+                    <i class="fas fa-eye"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="who-we-are">
+        <div class="wwa-container">
+            <div class="wwa-content">
+                <h2>Who We Are</h2>
+                <p class="intro">CLiniCO is not just a platform - we're a healthcare revolution.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h3>Founded with a Purpose</h3>
+                            <p>Born from a desire to solve healthcare accessibility challenges in our region.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">
+                            <h3>First Milestone</h3>
+                            <p>Connected over 10,000 patients with specialized doctors.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3>Expansion</h3>
+                            <p>Launched in 5 new countries with localized healthcare solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wwa-image">
+                <img src="WhatsApp Image 2025-04-24 at 14.01.57_3b3795ed.jpg" alt="CLiniCO Team">
+                <img src="6a61e4de29a3caa9cf80322bc43844a4.jpg" alt="Additional Image 1">
+                <img src="1531874b831c429e221be4e48c58fd3d.jpg" alt="Additional Image 2">
+
+                <div class="stats-overlay">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">Healthcare Partners</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="25000">0</div>
+                        <div class="stat-label">Patients Served</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="30">0</div>
+                        <div class="stat-label">Medical Specialties</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-clinico" id="why-clinico">
+        <h2 class="section-title">Why CLiniCO is Your Optimal Choice</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-delay="0">
+                <div class="feature-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>Perfect Doctor Matching</h3>
+                <p>Based on previous patients' experiences, we analyze healthcare providers' expertise to connect you with the perfect match for your needs.</p>
+                <div class="feature-divider"></div>
+                <p>View detailed profiles including qualifications, services, and patient reviews.</p>
+            </div>
+            
+            <div class="feature-card" data-delay="0.2">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Personalized Medical Content</h3>
+                <p>Receive medical information and resources specifically tailored to your condition using our AI technology.</p>
+                <div class="feature-divider"></div>
+                <p>Get relevant health content curated for your unique situation.</p>
+            </div>
+            
+            <div class="feature-card" data-delay="0.4">
+                <div class="feature-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Specialty Recommendation</h3>
+                <p>Stop guessing which specialist you need. Enter your symptoms and we'll recommend the most appropriate medical specialty.</p>
+                <div class="feature-divider"></div>
+                <p>Save time and get directed to the right care faster.</p>
+            </div>
+            
+            <div class="feature-card" data-delay="0.6">
+                <div class="feature-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>24/7 Health Companion</h3>
+                <p>Connect with healthcare providers anytime, anywhere through our secure messaging platform.</p>
+                <div class="feature-divider"></div>
+                <p>Get medical advice when you need it without unnecessary office visits.</p>
+            </div>
+            
+            <div class="feature-card" data-delay="0.8">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Top-Rated Professionals</h3>
+                <p>We connect you only with highly qualified doctors who meet our strict quality standards.</p>
+                <div class="feature-divider"></div>
+                <p>No more uncertainty about finding quality healthcare providers.</p>
+            </div>
+            
+            <div class="feature-card" data-delay="1">
+                <div class="feature-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>No Hidden Fees</h3>
+                <p>Our service is completely free. You only pay the doctor's standard rates when you receive services.</p>
+                <div class="feature-divider"></div>
+                <p>Transparent pricing with no surprises or markups.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="leadership">
+        <h2 class="section-title">Meet Our Leadership</h2>
+        <div class="leaders-grid">
+            <div class="leader-card">
+                <img src="دكتورة-سارة-الغريب.jpg" alt="Dr. Sarah Johnson">
+                <h3>Dr. Sarah Johnson</h3>
+                <p class="position">Founder & CEO</p>
+                <p class="bio">20+ years of experience in healthcare management and digital transformation.</p>
+            </div>
+            <div class="leader-card">
+                <img src="Ramy-Elsamman.jpg" alt="Dr. Ahmed Mahmoud">
+                <h3>Dr. Ahmed Mahmoud</h3>
+                <p class="position">Chief Medical Officer</p>
+                <p class="bio">Renowned cardiologist with a passion for healthcare accessibility.</p>
+            </div>
+            <div class="leader-card">
+                <img src="doctor-mona-salah-dermatology-2_20210529203951761.jpg" alt="Mona Salah">
+                <h3>Mona Salah</h3>
+                <p class="position">CTO</p>
+                <p class="bio">Tech visionary specializing in healthcare AI solutions.</p>
+            </div>
+        </div>
+    </section>
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>CLINICO</h3>
+                    <p>For better health</p>
+                    <p>CLINICO Top</p>
+                    <p>With you wherever you are</p>
+                    <p>Budget precautions</p>
+                    <p>Home precautions</p>
+                    <p>Your doctor with you</p>
+                </div>
+        
+                <div class="footer-section">
+                    <h3>Medical Centers</h3>
+                    <p>Panpiliot Medical Centers</p>
+                    <p>Private Compound Transport Center</p>
+                    <p>Zahraa City Centers</p>
+                    <p>More Centers</p>
+                    <p>More Hospitals</p>
+                </div>
+        
+                <div class="footer-section">
+                    <h3>Governorates</h3>
+                    <p>Cairo</p>
+                    <p>Giza</p>
+                    <p>Alexandria</p>
+                    <p>Assiut</p>
+                    <p>Fayoum</p>
+                    <p>More Governorates</p>
+                </div>
+        
+                <div class="footer-section">
+                    <h3>Specialties</h3>
+                    <p>Eye Specialist</p>
+                    <p>Pediatrician</p>
+                    <p>ENT Specialist</p>
+                    <p>Internal Medicine Specialist</p>
+                    <p>More Specialties</p>
+                </div>
+        
+                <div class="footer-section social-section">
+                    <h3>Contact Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="app-info">
+                        <p>CLINICO © Copyright 2025</p>
+                        <p>All rights reserved</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+    
+    <script >
+         
+    document.querySelector('.lang-btn').addEventListener('click', () => {
+        document.querySelector('.language-selector').classList.toggle('active');
+    });
+    
+ 
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('mainHeader');
+        const registerButtons = document.querySelector('.register-buttons');
+        
+        if (window.scrollY > 100) {
+            header.classList.add('scrolled');
+            registerButtons.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+            registerButtons.classList.remove('scrolled');
+        }
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+     
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+     
+        const animateCounters = () => {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const counter = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        clearInterval(counter);
+                        stat.textContent = target;
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        };
+        
+     
+        const animateOnScroll = () => {
+            document.querySelectorAll('.feature-card').forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight - 100) {
+                    const delay = card.getAttribute('data-delay') || 0;
+                    setTimeout(() => {
+                        card.classList.add('animated');
+                    }, delay * 1000);
+                }
+            });
+            
+          
+            const statsSection = document.querySelector('.stats-overlay');
+            if (statsSection) {
+                const statsTop = statsSection.getBoundingClientRect().top;
+                if (statsTop < window.innerHeight - 100) {
+                    animateCounters();
+                }
+            }
+        };
+        
+     
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+      
+        const leaderCards = document.querySelectorAll('.leader-card');
+        leaderCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+        
+     
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(20px)';
+            item.style.transition = `all 0.5s ease ${index * 0.2}s`;
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }
+                });
+            });
+            
+            observer.observe(item);
+        });
+        
+       
+        const scrollingWords = document.querySelector('.scrolling-words');
+        if (scrollingWords) {
+            scrollingWords.style.opacity = '0';
+            setTimeout(() => {
+                scrollingWords.style.transition = 'opacity 0.5s ease';
+                scrollingWords.style.opacity = '1';
+            }, 500);
+        }
+    });</script>
+</body>
+</html>

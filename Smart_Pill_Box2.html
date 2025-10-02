@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Pill Box</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    header {
+      background-color: transparent;
+      position: fixed;
+      width: 100%;
+      top: -40px;
+      z-index: 1000;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      background-color: #2a7fba;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      height: 130px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo img.logo-image {
+      height: 150px;
+      width: auto;
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .logo img.logo-image {
+        height: 40px;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+      padding: 0.5rem 0;
+      text-transform: uppercase;
+      letter-spacing: -0.10px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-links a:hover {
+      color: #d4e6f1;
+      transform: translateY(-2px);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      padding: 0.5rem 1rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      outline: none;
+      color: white;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .language-selector {
+      position: relative;
+      margin-left: 1rem;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #f0f0f0;
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: transform 0.3s;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      font-family: 'Font Awesome 5 Free'; 
+      font-weight: 900;
+    }
+
+    .lang-btn:hover {
+      transform: rotate(15deg);
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: 2.5rem;
+      right: 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      list-style: none;
+      padding: 0.5rem 0;
+      display: none;
+      z-index: 1001;
+      min-width: 100px;
+    }
+
+    .lang-menu li {
+      text-align: right;
+    }
+
+    .lang-menu li a {
+      display: block;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .lang-menu li a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .language-selector.active .lang-menu {
+      display: block;
+    }
+
+    body {
+      background-image: url('hj.jpg');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      padding-top: 200px; 
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: -1;
+    }
+
+    .parallax {
+      background-image: url('https://images.unsplash.com/photo-1587854691558-3d66f6ce08e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      position: relative;
+    }
+
+    .parallax::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .section {
+      margin: 4rem 0;
+      padding: 4rem 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section > .container {
+      background-color: inherit;
+      padding: 2rem;
+      border-radius: 0.5rem;
+    }
+
+    .contact-section {
+      margin-bottom: 0;
+    }
+
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-modal.active {
+      display: flex;
+    }
+
+    .video-container {
+      position: relative;
+      max-width: 800px;
+      width: 90%;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: auto;
+    }
+
+    
+    body.modal-active {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <header id="mainHeader">
+    <nav class="navbar" dir="ltr">
+      <div class="logo">
+        <img src="WhatsApp_Image_2025-04-24_at_17.53.25_6d008018-removebg-preview.png" alt="CLiniCO Logo" class="logo-image">
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+        <li><a href="Health Indicators.html" class="nav-link">Health Indicators</a></li>
+        <li><a href="Smart_Pill_Box.html" class="nav-link">Smart Pill Box</a></li>
+        <li><a href="clinico.html" class="nav-link">Health Clinics</a></li>
+      </ul>
+      <div class="search-box">
+        <input type="text" placeholder="Type here to search">
+      </div>
+      <div class="language-selector">
+        <button class="lang-btn"><i class="fas fa-globe"></i></button>
+        <ul class="lang-menu">
+          <li><a href="#" data-lang="ar">Arabic</a></li>
+          <li><a href="#" data-lang="en">English</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="parallax py-24 text-center text-white relative">
+    <div class="container mx-auto px-4 animate__animated animate__fadeIn">
+      <h2 class="text-4xl font-bold mb-4">Smart Pill Box: Your Medication, On Time, Every Time</h2>
+      <p class="text-lg mb-6 max-w-2xl mx-auto">A smart system to help patients adhere to their medication schedules with audio, visual, and mobile alerts.</p>
+      <button onclick="showVideo()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 animate__animated animate__pulse animate__infinite">Explore Now</button>
+    </div>
+  </section>
+  <div id="videoModal" class="video-modal">
+    <div class="video-container">
+      <video controls >
+        <source src="WhatsApp Video 2025-05-06 at 13.18.41_4a66e376.mp4" type="video/mp4" >
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <section id="about" class="bg-white section">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6 animate__animated">About the Project</h2>
+      <p class="text-lg mb-6 max-w-3xl mx-auto animate__animated">The Smart Pill Box is designed to assist patients, especially the elderly, in sticking to their medication schedules. It provides timely audio and visual reminders and sends notifications if a dose is missed.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-blue-100 p-4 rounded-lg animate__animated">
+          <h3 class="text-xl font-semibold">80%</h3>
+          <p>of elderly patients miss doses regularly</p>
+        </div>
+        <div class="bg-blue-100 p-4 rounded-lg animate__animated">
+          <h3 class="text-xl font-semibold">85%</h3>
+          <p>improved adherence with Smart Pill Box</p>
+        </div>
+        <div class="bg-blue-100 p-4 rounded-lg animate__animated">
+          <h3 class="text-xl font-semibold">100%</h3>
+          <p>accurate dose timing</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="components" class="bg-gray-100 section">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-6 text-center animate__animated">Project Components</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">ESP32</h3>
+          <p>The main microcontroller managing the system.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">RTC DS1307</h3>
+          <p>Provides accurate timekeeping.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">DF Player Mini</h3>
+          <p>Plays MP3 audio alerts.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Speaker (8Ω)</h3>
+          <p>Outputs audio alerts.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Buzzer</h3>
+          <p>Emits beep alerts.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Push Button</h3>
+          <p>Allows user interaction.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Resistors (10kΩ, 220Ω)</h3>
+          <p>Manage circuit current.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Jumper Wires</h3>
+          <p>Connect components.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Breadboard</h3>
+          <p>Prototyping platform.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">LED</h3>
+          <p>Visual alert indicator.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">OLED Display (0.96")</h3>
+          <p>Shows dose reminders.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Memory Card</h3>
+          <p>Stores MP3 files.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow animate__animated">
+          <h3 class="text-lg font-semibold">Pill Box</h3>
+          <p>Physical container for medications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="bg-white section">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6 animate__animated">How It Works</h2>
+      <div class="flex flex-col md:flex-row justify-center gap-6">
+        <div class="bg-blue-50 p-6 rounded-lg max-w-xs animate__animated">
+          <h3 class="text-lg font-semibold mb-2">1. Set Schedule</h3>
+          <p>Input your medication times into the system.</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-lg max-w-xs animate__animated">
+          <h3 class="text-lg font-semibold mb-2">2. Get Alerts</h3>
+          <p>Receive audio and visual reminders at dose time.</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-lg max-w-xs animate__animated">
+          <h3 class="text-lg font-semibold mb-2">3. Stay Notified</h3>
+          <p>Get mobile alerts if you miss a dose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="demo" class="bg-gray-100 section text-center">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-6 animate__animated">Try the Smart Pill Box</h2>
+      <p class="text-lg mb-6 max-w-2xl mx-auto animate__animated">Click below to simulate a dose alert!</p>
+      <button onclick="triggerAlert()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 animate__animated animate__fadeInUp">Simulate Alert</button>
+      <div id="alertBox" class="mt-8 hidden">
+        <p class="text-xl font-semibold text-red-600 animate__animated animate__fadeIn">Time for your dose!</p>
+        <div id="led" class="w-10 h-10 bg-red-500 rounded-full mx-auto mt-4 animate-pulse"></div>
+        <p id="oled" class="mt-4 text-lg font-mono bg-gray-800 text-white p-2 rounded inline-block animate__animated animate__fadeIn">Take your medication now!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-blue-700 text-white section contact-section">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6 animate__animated">Get in Touch</h2>
+      <div class="max-w-lg mx-auto">
+        <input type="text" placeholder="Name" class="w-full p-3 mb-4 rounded-lg text-black animate__animated animate__fadeInUp">
+        <input type="email" placeholder="Email" class="w-full p-3 mb-4 rounded-lg text-black animate__animated animate__fadeInUp">
+        <textarea placeholder="Your Message" class="w-full p-3 mb-4 rounded-lg text-black animate__animated animate__fadeInUp"></textarea>
+        <button class="bg-white text-blue-700 px-6 py-3 rounded-lg hover:bg-gray-200 animate__animated animate__fadeInUp">Send</button>
+      </div>
+    </div>
+  </section>
+  <footer class="bg-gray-800 text-white p-4 text-center animate__animated animate__fadeInUp">
+    <p>© 2025 Smart Pill Box. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const langBtn = document.querySelector('.lang-btn');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        const langSelector = document.querySelector('.language-selector');
+        if (langSelector) {
+          langSelector.classList.toggle('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('mainHeader');
+      if (header) {
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentPage = window.location.pathname.split('/').pop() || 'Smart_Pill_Box.html'; // Fallback to current page
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    function triggerAlert() {
+      const alertBox = document.getElementById('alertBox');
+      const led = document.getElementById('led');
+      if (alertBox && led) {
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('animate__fadeIn');
+
+        const audio = new Audio('https://www.soundjay.com/buttons/beep-01a.mp3');
+        audio.play().catch(error => console.error('Audio playback failed:', error));
+
+        setTimeout(() => {
+          alertBox.classList.add('hidden');
+          alertBox.classList.remove('animate__fadeIn');
+          led.classList.remove('animate-pulse');
+        }, 5000);
+      }
+    }
+
+    function showVideo() {
+      const videoModal = document.getElementById('videoModal');
+      const body = document.body;
+      if (videoModal && body) {
+        videoModal.classList.add('active');
+        body.classList.add('modal-active');
+      }
+    }
+
+    function closeVideo() {
+      const videoModal = document.getElementById('videoModal');
+      const body = document.body;
+      if (videoModal && body) {
+        const video = videoModal.querySelector('video');
+        if (video) {
+          video.pause();
+          video.currentTime = 0; // Reset video to start
+        }
+        videoModal.classList.remove('active');
+        body.classList.remove('modal-active');
+      }
+    }
+
+    // Close modal when clicking outside the video
+    document.getElementById('videoModal').addEventListener('click', function(event) {
+      if (event.target === this) {
+        closeVideo();
+      }
+    });
+
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.animate__animated').forEach(el => {
+              el.classList.add('animate__fadeInUp');
+            });
+          } else {
+            entry.target.querySelectorAll('.animate__animated').forEach(el => {
+              el.classList.remove('animate__fadeInUp');
+            });
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'93bbf0a5af7abae0',t:'MTc0NjU3MDgxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>

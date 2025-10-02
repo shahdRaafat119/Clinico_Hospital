@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Indicators - CLiniCO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        header { 
+            background-color: transparent; 
+            position: fixed; 
+            width: 100%; 
+            top: -40px; 
+            z-index: 1000; 
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: #2a7fba;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: 130px;
+        }
+
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 1rem 5%; 
+        }
+
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: bold; 
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .logo img.logo-image {
+            height: 150px;
+            width: auto;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .logo img.logo-image {
+                height: 40px;
+            }
+        }
+
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+        }
+
+        .nav-links li { 
+            margin-left: 2rem; 
+        }
+
+        .nav-links a { 
+            text-decoration: none; 
+            color: white; 
+            font-weight: bold; 
+            transition: all 0.3s; 
+            font-size: 1.1rem; 
+            padding: 0.5rem 0; 
+            text-transform: uppercase; 
+            letter-spacing: -0.10px; 
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .nav-links a:hover { 
+            color: #d4e6f1; 
+            transform: translateY(-2px); 
+        }
+
+        .search-box { 
+            display: flex; 
+            align-items: center; 
+        }
+
+        .search-box input { 
+            padding: 0.5rem 1rem; 
+            background-color: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3); 
+            border-radius: 20px; 
+            outline: none; 
+            color: white;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .language-selector {
+            position: relative;
+            margin-left: 1rem;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color:#f0f0f0;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.3s;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .lang-btn:hover {
+            transform: rotate(15deg);
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: 2.5rem;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            list-style: none;
+            padding: 0.5rem 0;
+            display: none;
+            z-index: 1001;
+            min-width: 100px;
+        }
+
+        .lang-menu li {
+            text-align: right;
+        }
+
+        .lang-menu li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .lang-menu li a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .language-selector.active .lang-menu {
+            display: block;
+        }
+
+        .video-section {
+            padding: 120px 5% 60px;
+            background: linear-gradient(rgba(42, 127, 186, 0.9), rgba(42, 127, 186, 0.7));
+            color: white;
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        .video-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .video-description {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .health-indicators {
+            padding: 60px 5%;
+            background-color: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2a7fba;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #ff6b6b;
+            margin: 1rem auto;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .indicator-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid #2a7fba;
+            text-align: center;
+        }
+
+        .indicator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .indicator-icon {
+            font-size: 2.5rem;
+            color: #2a7fba;
+            margin-bottom: 1.5rem;
+        }
+
+        .indicator-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2a7fba;
+        }
+
+        .indicator-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 1rem 0;
+        }
+
+        .indicator-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .main-footer {
+            background-color: #2a7fba;
+            color: white;
+            padding: 40px 0 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #ff6b6b;
+        }
+
+        .footer-section p {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .footer-section p:hover {
+            color: #d4e6f1;
+            transform: translateX(5px);
+        }
+
+        .social-section {
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-icon {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: #ff6b6b;
+            transform: translateY(-3px);
+        }
+
+        .app-info {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .footer-section {
+                min-width: 50%;
+            }
+            
+            .video-container iframe {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-section {
+                min-width: 100%;
+                text-align: center;
+            }
+
+            .footer-section h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-section p {
+                margin-bottom: 8px;
+            }
+            
+            .video-container iframe {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <header id="mainHeader">
+        <nav class="navbar" dir="ltr">
+            <div class="logo">
+                <img src="WhatsApp_Image_2025-04-24_at_17.53.25_6d008018-removebg-preview.png" alt="CLiniCO Logo" class="logo-image">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="Health Indicators.html" class="nav-link">Health Indicators</a></li>
+                <li><a href="Smart_Pill_Box2.html" class="nav-link">Smart Pill Box</a></li>
+                <li><a href="clinico.html" class="nav-link">Health Clinics</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Type here to search">
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn"><i class="fas fa-globe"></i></button>
+                <ul class="lang-menu">
+                    <li><a href="#" data-lang="ar">Arabic</a></li>
+                    <li><a href="#" data-lang="en">English</a></li>
+                </ul>
+            </div>            
+        </nav>
+    </header>
+    <section class="video-section">
+        <h1 class="video-title">Understanding Your Health Indicators</h1>
+        <p class="video-description">Learn about the vital signs and measurements that help assess your overall health and wellbeing.</p>
+        
+        <div class="video-container">
+            <iframe src="48238714.mp4" title="Understanding Vital Signs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;loop" allowfullscreen></iframe>
+        </div>
+    </section>
+    <section class="health-indicators">
+        <h2 class="section-title">Normal Health Indicators</h2>
+        
+        <div class="indicators-grid">
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Heart Rate</h3>
+                <div class="indicator-value">60-100 bpm</div>
+                <p class="indicator-description">
+                    A normal resting heart rate for adults ranges from 60 to 100 beats per minute. 
+                    Well-conditioned athletes may have a resting heart rate below 60 bpm.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3>Blood Pressure</h3>
+                <div class="indicator-value">120/80 mmHg</div>
+                <p class="indicator-description">
+                    Normal blood pressure is typically around 120/80 mmHg. 
+                    High blood pressure (hypertension) is 130/80 mmHg or higher.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-syringe"></i>
+                </div>
+                <h3>Blood Sugar</h3>
+                <div class="indicator-value">70-99 mg/dL</div>
+                <p class="indicator-description">
+                    Normal fasting blood sugar level is less than 100 mg/dL. 
+                    Levels between 100-125 mg/dL indicate prediabetes.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h3>Oxygen Saturation</h3>
+                <div class="indicator-value">95-100%</div>
+                <p class="indicator-description">
+                    Normal blood oxygen levels range from 95-100%. 
+                    Levels below 90% are considered low and may require medical attention.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-temperature-high"></i>
+                </div>
+                <h3>Body Temperature</h3>
+                <div class="indicator-value">97.8-99.1°F</div>
+                <p class="indicator-description">
+                    Normal body temperature ranges from 97.8°F (36.5°C) to 99.1°F (37.3°C). 
+                    A fever is typically considered 100.4°F (38°C) or higher.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3>Red Blood Cells</h3>
+                <div class="indicator-value">4.5-5.9 million/μL</div>
+                <p class="indicator-description">
+                    Normal RBC count is 4.5-5.9 million cells per microliter for men 
+                    and 4.1-5.1 million cells per microliter for women.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h3>White Blood Cells</h3>
+                <div class="indicator-value">4,500-11,000/μL</div>
+                <p class="indicator-description">
+                    Normal WBC count ranges from 4,500 to 11,000 white blood cells per microliter. 
+                    This helps fight infections in the body.
+                </p>
+            </div>
+            
+            <div class="indicator-card">
+                <div class="indicator-icon">
+                    <i class="fas fa-weight"></i>
+                </div>
+                <h3>Body Mass Index</h3>
+                <div class="indicator-value">18.5-24.9</div>
+                <p class="indicator-description">
+                    A healthy BMI ranges from 18.5 to 24.9. 
+                    Below 18.5 is underweight, 25-29.9 is overweight, and 30+ is obese.
+                </p>
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CLINICO</h3>
+                <p>For better health</p>
+                <p>CLINICO Top</p>
+                <p>With you wherever you are</p>
+                <p>Budget precautions</p>
+                <p>Home precautions</p>
+                <p>Your doctor with you</p>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Medical Centers</h3>
+                <p>Panpiliot Medical Centers</p>
+                <p>Private Compound Transport Center</p>
+                <p>Zahraa City Centers</p>
+                <p>More Centers</p>
+                <p>More Hospitals</p>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Governorates</h3>
+                <p>Cairo</p>
+                <p>Giza</p>
+                <p>Alexandria</p>
+                <p>Assiut</p>
+                <p>Fayoum</p>
+                <p>More Governorates</p>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Specialties</h3>
+                <p>Eye Specialist</p>
+                <p>Pediatrician</p>
+                <p>ENT Specialist</p>
+                <p>Internal Medicine Specialist</p>
+                <p>More Specialties</p>
+            </div>
+    
+            <div class="footer-section social-section">
+                <h3>Contact Us</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div class="app-info">
+                    <p>CLINICO © Copyright 2025</p>
+                    <p>All rights reserved</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.lang-btn').addEventListener('click', () => {
+            document.querySelector('.language-selector').classList.toggle('active');
+        });
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
